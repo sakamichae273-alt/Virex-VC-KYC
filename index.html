@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founder KYC Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .optional {
+            color: #999;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .file-upload {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-text {
+            text-align: center;
+        }
+
+        .file-upload-text p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .checkbox-group {
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .checkbox-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .checkbox-item a:hover {
+            text-decoration: underline;
+        }
+
+        .notice {
+            background: #f5f7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #e74c3c;
+        }
+
+        .form-group.error .error {
+            display: block;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .modal p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .close {
+            color: #999;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-content {
+                padding: 25px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Founder KYC Verification</h1>
+            <p>Complete your identity verification to proceed</p>
+        </div>
+
+        <form class="form-content" id="kycForm">
+            <div class="success-message" id="successMessage">
+                ✓ Form submitted successfully. We'll review your information shortly.
+            </div>
+
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p style="margin-top: 15px; color: #666;">Submitting your information...</p>
+            </div>
+
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2>Personal Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error">First name is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error">Last name is required</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error">Valid email is required</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required>
+                    <div class="error">Phone number is required</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        <div class="error">Date of birth is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="citizenship">Citizenship <span class="required">*</span></label>
+                        <input type="text" id="citizenship" name="citizenship" placeholder="e.g., United States" required>
+                        <div class="error">Citizenship is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Information Section -->
+            <div class="form-section">
+                <h2>Address Information</h2>
+
+                <div class="form-group">
+                    <label for="homeAddress">Current Home Address <span class="required">*</span></label>
+                    <input type="text" id="homeAddress" name="homeAddress" placeholder="Street address" required>
+                    <div class="error">Home address is required</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cityOfBirth">City of Birth <span class="required">*</span></label>
+                        <input type="text" id="cityOfBirth" name="cityOfBirth" required>
+                        <div class="error">City of birth is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="countryOfBirth">Country of Birth <span class="required">*</span></label>
+                        <input type="text" id="countryOfBirth" name="countryOfBirth" required>
+                        <div class="error">Country of birth is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Information Section -->
+            <div class="form-section">
+                <h2>Family Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="motherFullName">Mother's Full Name <span class="required">*</span></label>
+                        <input type="text" id="motherFullName" name="motherFullName" required>
+                        <div class="error">Mother's full name is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="motherMaidenName">Mother's Maiden Name <span class="required">*</span></label>
+                        <input type="text" id="motherMaidenName" name="motherMaidenName" required>
+                        <div class="error">Mother's maiden name is required</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="motherPlaceOfBirth">Mother's Place of Birth <span class="required">*</span></label>
+                        <input type="text" id="motherPlaceOfBirth" name="motherPlaceOfBirth" required>
+                        <div class="error">Mother's place of birth is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fatherFullName">Father's Full Name <span class="required">*</span></label>
+                        <input type="text" id="fatherFullName" name="fatherFullName" required>
+                        <div class="error">Father's full name is required</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fatherMaidenName">Father's Maiden Name <span class="required">*</span></label>
+                        <input type="text" id="fatherMaidenName" name="fatherMaidenName">
+                        <div class="error">Invalid input</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fatherPlaceOfBirth">Father's Place of Birth <span class="required">*</span></label>
+                        <input type="text" id="fatherPlaceOfBirth" name="fatherPlaceOfBirth" required>
+                        <div class="error">Father's place of birth is required</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Identity Verification Section -->
+            <div class="form-section">
+                <h2>Identity Verification</h2>
+
+                <div class="form-group">
+                    <label for="ssn">Social Security Number <span class="required">*</span></label>
+                    <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX" pattern="\d{3}-\d{2}-\d{4}" required>
+                    <div class="error">Valid SSN format required (XXX-XX-XXXX)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="driversLicense">Driver's License Number <span class="required">*</span></label>
+                    <input type="text" id="driversLicense" name="driversLicense" required>
+                    <div class="error">Driver's license number is required</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Government-Issued ID <span class="required">*</span></label>
+                    <div class="file-upload" onclick="document.getElementById('idUpload').click()">
+                        <div class="file-upload-text">
+                            <p style="font-weight: 500;">Click to upload or drag file</p>
+                            <p>Accepted formats: PDF, JPG, PNG (Max 10MB)</p>
+                        </div>
+                        <input type="file" id="idUpload" name="idUpload" accept=".pdf,.jpg,.jpeg,.png" required>
+                    </div>
+                    <div class="error">ID document upload is required</div>
+                </div>
+            </div>
+
+            <!-- Optional Documents Section -->
+            <div class="form-section">
+                <h2>Additional Documents <span class="optional">(Optional)</span></h2>
+
+                <div class="form-group">
+                    <label>W-2 Form <span class="optional">(Optional)</span></label>
+                    <div class="file-upload" onclick="document.getElementById('w2Upload').click()">
+                        <div class="file-upload-text">
+                            <p style="font-weight: 500;">Click to upload or drag file</p>
+                            <p>Accepted formats: PDF, JPG, PNG (Max 10MB)</p>
+                        </div>
+                        <input type="file" id="w2Upload" name="w2Upload" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Form 1040 (Tax Return) <span class="optional">(Optional)</span></label>
+                    <div class="file-upload" onclick="document.getElementById('form1040Upload').click()">
+                        <div class="file-upload-text">
+                            <p style="font-weight: 500;">Click to upload or drag file</p>
+                            <p>Accepted formats: PDF, JPG, PNG (Max 10MB)</p>
+                        </div>
+                        <input type="file" id="form1040Upload" name="form1040Upload" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consent Section -->
+            <div class="form-section">
+                <h2>Consent & Agreement</h2>
+
+                <div class="notice">
+                    Your personal information will be processed according to our privacy policy and handled with the highest level of security and confidentiality.
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
+                        <label for="privacyConsent">I have read and agree to the <a href="#" onclick="openPrivacyPolicy(event)">Privacy Policy</a> <span class="required">*</span></label>
+                        <div class="error" style="margin-left: 28px;">You must agree to the Privacy Policy</div>
+                    </div>
+
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="termsConsent" name="termsConsent" required>
+                        <label for="termsConsent">I have read and agree to the <a href="#" onclick="openTerms(event)">Terms of Service</a> <span class="required">*</span></label>
+                        <div class="error" style="margin-left: 28px;">You must agree to the Terms of Service</div>
+                    </div>
+
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="dataConsent" name="dataConsent" required>
+                        <label for="dataConsent">I consent to the processing and verification of my personal data for KYC purposes <span class="required">*</span></label>
+                        <div class="error" style="margin-left: 28px;">You must consent to data processing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="reset" class="btn-reset">Clear Form</button>
+                <button type="submit" class="btn-submit">Submit Verification</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBoth('privacyModal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p><strong>Last Updated: March 2026</strong></p>
+            <p>This Privacy Policy describes how we collect, use, and protect your personal information during the KYC verification process.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Information We Collect</h3>
+            <p>We collect personal identification information including your full name, date of birth, address, family information, Social Security Number, and government-issued ID documents as provided through this form.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">How We Use Your Information</h3>
+            <p>Your information is used exclusively for:</p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>Know Your Customer (KYC) compliance and identity verification</li>
+                <li>Anti-money laundering (AML) screening</li>
+                <li>Regulatory and legal compliance</li>
+                <li>Fraud prevention and security purposes</li>
+            </ul>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Data Security</h3>
+            <p>We employ industry-standard encryption and security measures to protect your sensitive data. Your information is transmitted securely and stored with appropriate access controls.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Data Retention</h3>
+            <p>Your data will be retained for as long as necessary to comply with applicable laws and regulations, typically 5-7 years from the date of submission.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Your Rights</h3>
+            <p>You have the right to access, correct, or request deletion of your personal data, subject to legal and regulatory requirements. Contact us for any data-related requests.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Contact</h3>
+            <p>For privacy-related inquiries, please contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8afaf8e3fcebe9f3caf3e5fff8fce9a4e9e5e7">[email&#160;protected]</a></p>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBoth('termsModal')">&times;</span>
+            <h2>Terms of Service</h2>
+            <p><strong>Last Updated: March 2026</strong></p>
+            <p>These Terms of Service govern your use of our KYC verification form and acceptance of founder status with our investment vehicle.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Acceptance of Terms</h3>
+            <p>By submitting this form, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and our Privacy Policy.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Accuracy of Information</h3>
+            <p>You represent and warrant that all information provided in this form is true, accurate, complete, and not misleading. Any false or fraudulent information may result in legal action.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Verification Process</h3>
+            <p>We reserve the right to verify all information provided and may request additional documentation. The verification process may take 5-10 business days.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Compliance</h3>
+            <p>You agree to comply with all applicable laws and regulations, including KYC, AML, and sanctions screening requirements. Failure to comply may result in rejection of your application.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Limitation of Liability</h3>
+            <p>We are not liable for any indirect, incidental, or consequential damages arising from your use of this form or the verification process.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Changes to Terms</h3>
+            <p>We reserve the right to modify these terms at any time. Continued use of this form constitutes acceptance of updated terms.</p>
+
+            <h3 style="margin-top: 20px; color: #333; font-size: 16px;">Contact</h3>
+            <p>For questions about these Terms, please contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f737a787e735f66706a6d697c317c7072">[email&#160;protected]</a></p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const form = document.getElementById('kycForm');
+        const successMessage = document.getElementById('successMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+
+            // Show loading state
+            loadingSpinner.style.display = 'block';
+
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                dateOfBirth: formData.get('dateOfBirth'),
+                citizenship: formData.get('citizenship'),
+                homeAddress: formData.get('homeAddress'),
+                cityOfBirth: formData.get('cityOfBirth'),
+                countryOfBirth: formData.get('countryOfBirth'),
+                motherFullName: formData.get('motherFullName'),
+                motherMaidenName: formData.get('motherMaidenName'),
+                motherPlaceOfBirth: formData.get('motherPlaceOfBirth'),
+                fatherFullName: formData.get('fatherFullName'),
+                fatherMaidenName: formData.get('fatherMaidenName'),
+                fatherPlaceOfBirth: formData.get('fatherPlaceOfBirth'),
+                ssn: formData.get('ssn'),
+                driversLicense: formData.get('driversLicense'),
+                timestamp: new Date().toISOString()
+            };
+
+            // Send to Google Apps Script backend
+            try {
+                const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL'; // Replace with your deployed script URL
+                
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    loadingSpinner.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    form.style.display = 'none';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error(result.error || 'Submission failed');
+                }
+            } catch (error) {
+                loadingSpinner.style.display = 'none';
+                alert('Error submitting form. Please try again.\n\nError: ' + error.message);
+                console.error('Error:', error);
+            }
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+
+            requiredFields.forEach(field => {
+                const formGroup = field.closest('.form-group');
+                
+                if (!field.value.trim()) {
+                    formGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    formGroup.classList.remove('error');
+
+                    // Validate email
+                    if (field.type === 'email' && !isValidEmail(field.value)) {
+                        formGroup.classList.add('error');
+                        isValid = false;
+                    }
+                    // Validate SSN format
+                    else if (field.id === 'ssn' && !isValidSSN(field.value)) {
+                        formGroup.classList.add('error');
+                        isValid = false;
+                    }
+                }
+            });
+
+            // Validate checkboxes
+            const consentBoxes = ['privacyConsent', 'termsConsent', 'dataConsent'];
+            consentBoxes.forEach(id => {
+                const checkbox = document.getElementById(id);
+                const formGroup = checkbox.closest('.form-group');
+                if (!checkbox.checked) {
+                    formGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    formGroup.classList.remove('error');
+                }
+            });
+
+            return isValid;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidSSN(ssn) {
+            const ssnRegex = /^\d{3}-\d{2}-\d{4}$/;
+            return ssnRegex.test(ssn);
+        }
+
+        // Modal functions
+        function openPrivacyPolicy(e) {
+            e.preventDefault();
+            document.getElementById('privacyModal').style.display = 'block';
+        }
+
+        function openTerms(e) {
+            e.preventDefault();
+            document.getElementById('termsModal').style.display = 'block';
+        }
+
+        function closeBoth(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const privacyModal = document.getElementById('privacyModal');
+            const termsModal = document.getElementById('termsModal');
+            if (event.target === privacyModal) {
+                privacyModal.style.display = 'none';
+            } else if (event.target === termsModal) {
+                termsModal.style.display = 'none';
+            }
+        }
+
+        // Real-time validation
+        const emailInput = document.getElementById('email');
+        const ssnInput = document.getElementById('ssn');
+
+        if (emailInput) {
+            emailInput.addEventListener('blur', function() {
+                if (this.value && !isValidEmail(this.value)) {
+                    this.closest('.form-group').classList.add('error');
+                } else {
+                    this.closest('.form-group').classList.remove('error');
+                }
+            });
+        }
+
+        if (ssnInput) {
+            ssnInput.addEventListener('blur', function() {
+                if (this.value && !isValidSSN(this.value)) {
+                    this.closest('.form-group').classList.add('error');
+                } else {
+                    this.closest('.form-group').classList.remove('error');
+                }
+            });
+        }
+
+        // SSN masking
+        if (ssnInput) {
+            ssnInput.addEventListener('input', function(e) {
+        

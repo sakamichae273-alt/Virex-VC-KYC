@@ -1,0 +1,120 @@
+// Google Apps Script - Deploy as Web App
+// This script receives form data and sends it to your Gmail inbox
+
+function doPost(e) {
+  try {
+    // Parse the incoming data
+    const data = JSON.parse(e.postData.contents);
+    
+    // Your email address
+    const recipientEmail = "kunlemichael273@gmail.com";
+    const subject = `New KYC Submission: ${data.firstName} ${data.lastName}`;
+    
+    // Create detailed email body
+    const emailBody = `
+KYC VERIFICATION SUBMISSION
+
+PERSONAL INFORMATION:
+- Full Name: ${data.firstName} ${data.lastName}
+- Email: ${data.email}
+- Phone: ${data.phone}
+- Date of Birth: ${data.dateOfBirth}
+- Citizenship: ${data.citizenship}
+
+ADDRESS INFORMATION:
+- Home Address: ${data.homeAddress}
+- City of Birth: ${data.cityOfBirth}
+- Country of Birth: ${data.countryOfBirth}
+
+FAMILY INFORMATION:
+- Mother's Full Name: ${data.motherFullName}
+- Mother's Maiden Name: ${data.motherMaidenName}
+- Mother's Place of Birth: ${data.motherPlaceOfBirth}
+- Father's Full Name: ${data.fatherFullName}
+- Father's Maiden Name: ${data.fatherMaidenName}
+- Father's Place of Birth: ${data.fatherPlaceOfBirth}
+
+IDENTITY VERIFICATION:
+- SSN: ${maskSSN(data.ssn)}
+- Driver's License: ${data.driversLicense}
+
+SUBMISSION TIMESTAMP: ${data.timestamp}
+
+---
+Files attached separately if uploaded.
+    `;
+    
+    // Send email
+    GmailApp.sendEmail(
+      recipientEmail,
+      subject,
+      emailBody,
+      {
+        name: "KYC Verification System",
+        replyTo: data.email
+      }
+    );
+    
+    // Log to spreadsheet for backup
+    logToSpreadsheet(data);
+    
+    // Return success response
+    return ContentService.createTextOutput(JSON.stringify({
+      success: true,
+      message: "KYC submission received successfully"
+    })).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch (error) {
+    // Return error response
+    return ContentService.createTextOutput(JSON.stringify({
+      success: false,
+      error: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function maskSSN(ssn) {
+  // Mask SSN: XXX-XX-XXXX format
+  if (!ssn) return "Not provided";
+  return "XXX-XX-" + ssn.slice(-4);
+}
+
+function logToSpreadsheet(data) {
+  // Optional: Log submissions to a Google Sheet for backup
+  const sheetName = "KYC Submissions";
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    // Add headers
+    sheet.appendRow([
+      "Timestamp",
+      "First Name",
+      "Last Name",
+      "Email",
+      "Phone",
+      "DOB",
+      "SSN (Masked)",
+      "Status"
+    ]);
+  }
+  
+  // Add data row
+  sheet.appendRow([
+    new Date(),
+    data.firstName,
+    data.lastName,
+    data.email,
+    data.phone,
+    data.dateOfBirth,
+    maskSSN(data.ssn),
+    "New"
+  ]);
+}
+
+// Test function to verify deployment
+function testDeployment() {
+  Logger.log("Google Apps Script is properly configured");
+  Logger.log("Ready to receive KYC form submissions");
+}
